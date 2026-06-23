@@ -1,0 +1,309 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: auth-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-auth_db}
+      POSTGRES_USER: ${DB_USER:-auth_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-auth_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - auth_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-auth_user} -d ${DB_NAME:-auth_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db-migrate:
+    image: postgres:16-alpine
+    container_name: auth-db-migrate
+    restart: "no"
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:-auth_password}
+      PGUSER: ${DB_USER:-auth_user}
+      PGDATABASE: ${DB_NAME:-auth_db}
+    volumes:
+      - ./services/auth-service/migrations:/migrations:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        for file in /migrations/*.sql; do
+          psql -h postgres -v ON_ERROR_STOP=1 -f "$$file"
+        done
+
+  course-db-migrate:
+    image: postgres:16-alpine
+    container_name: course-db-migrate
+    restart: "no"
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:-auth_password}
+      PGUSER: ${DB_USER:-auth_user}
+      PGDATABASE: postgres
+      COURSE_DB_NAME: ${COURSE_DB_NAME:-course_db}
+    volumes:
+      - ./services/course-service/migrations:/migrations:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        psql -h postgres -U "$${PGUSER}" -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$${COURSE_DB_NAME}'" | grep -q 1 || createdb -h postgres -U "$${PGUSER}" "$${COURSE_DB_NAME}"
+        for file in /migrations/*.sql; do
+          psql -h postgres -U "$${PGUSER}" -d "$${COURSE_DB_NAME}" -v ON_ERROR_STOP=1 -f "$$file"
+        done
+
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+    container_name: auth-service
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-auth-service}
+      APP_ENV: ${APP_ENV:-development}
+      HTTP_PORT: ${HTTP_PORT:-8080}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-auth_user}
+      DB_PASSWORD: ${DB_PASSWORD:-auth_password}
+      DB_NAME: ${DB_NAME:-auth_db}
+      DB_SSLMODE: ${DB_SSLMODE:-disable}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-at-least-32-chars}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
+      REFRESH_TOKEN_TTL: ${REFRESH_TOKEN_TTL:-720h}
+      BCRYPT_COST: ${BCRYPT_COST:-12}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+    expose:
+      - "8080"
+    depends_on:
+      db-migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/healthz >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  course-service:
+    build:
+      context: ./services/course-service
+      dockerfile: Dockerfile
+    container_name: course-service
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-course-service}
+      APP_ENV: ${APP_ENV:-development}
+      HTTP_PORT: ${COURSE_HTTP_PORT:-8081}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-auth_user}
+      DB_PASSWORD: ${DB_PASSWORD:-auth_password}
+      DB_NAME: ${COURSE_DB_NAME:-course_db}
+      DB_SSLMODE: ${DB_SSLMODE:-disable}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-at-least-32-chars}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-5s}
+    expose:
+      - "8081"
+    depends_on:
+      course-db-migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/healthz >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  learning-db-migrate:
+    image: postgres:16-alpine
+    container_name: learning-db-migrate
+    restart: "no"
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:-auth_password}
+      PGUSER: ${DB_USER:-auth_user}
+      PGDATABASE: postgres
+      LEARNING_DB_NAME: ${LEARNING_DB_NAME:-learning_db}
+    volumes:
+      - ./services/learning-service/migrations:/migrations:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - |
+        psql -h postgres -U "$${PGUSER}" -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$${LEARNING_DB_NAME}'" | grep -q 1 || createdb -h postgres -U "$${PGUSER}" "$${LEARNING_DB_NAME}"
+        for file in /migrations/*.sql; do
+          psql -h postgres -U "$${PGUSER}" -d "$${LEARNING_DB_NAME}" -v ON_ERROR_STOP=1 -f "$$file"
+        done
+
+  learning-service:
+    build:
+      context: ./services/learning-service
+      dockerfile: Dockerfile
+    container_name: learning-service
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-learning-service}
+      APP_ENV: ${APP_ENV:-development}
+      HTTP_PORT: ${LEARNING_HTTP_PORT:-8082}
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-auth_user}
+      DB_PASSWORD: ${DB_PASSWORD:-auth_password}
+      DB_NAME: ${LEARNING_DB_NAME:-learning_db}
+      DB_SSLMODE: ${DB_SSLMODE:-disable}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-at-least-32-chars}
+      COURSE_SERVICE_URL: ${COURSE_SERVICE_URL:-http://course-service:8081}
+      MINIO_ENDPOINT: ${MINIO_ENDPOINT:-minio:9000}
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-certificates}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-5s}
+    expose:
+      - "8082"
+    depends_on:
+      learning-db-migrate:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      ollama:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/healthz >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    restart: unless-stopped
+    environment:
+      APP_NAME: ${APP_NAME:-api-gateway}
+      APP_ENV: ${APP_ENV:-development}
+      HTTP_PORT: ${HTTP_PORT:-8080}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth-service:8080}
+      COURSE_SERVICE_URL: ${COURSE_SERVICE_URL:-http://course-service:8081}
+      LEARNING_SERVICE_URL: ${LEARNING_SERVICE_URL:-http://learning-service:8082}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-long-random-secret-at-least-32-chars}
+      RATE_LIMIT_REQUESTS: ${RATE_LIMIT_REQUESTS:-60}
+      RATE_LIMIT_WINDOW: ${RATE_LIMIT_WINDOW:-1m}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-5s}
+    ports:
+      - "8080:8080"
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      course-service:
+        condition: service_healthy
+      learning-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/healthz >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080}
+        API_GATEWAY_INTERNAL_URL: ${API_GATEWAY_INTERNAL_URL:-http://api-gateway:8080}
+    container_name: frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080}
+      API_GATEWAY_INTERNAL_URL: ${API_GATEWAY_INTERNAL_URL:-http://api-gateway:8080}
+    ports:
+      - "3000:3000"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/prometheus:/etc/prometheus
+    depends_on:
+      - api-gateway
+      - auth-service
+      - course-service
+      - learning-service
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./infra/grafana/datasources:/etc/grafana/provisioning/datasources
+    depends_on:
+      - prometheus
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9000/minio/health/live >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama --version >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  ollama_data:
+  minio_data:
+  auth_postgres_data:

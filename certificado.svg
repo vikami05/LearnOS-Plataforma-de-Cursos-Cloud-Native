@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Montserrat:wght@400;600&amp;display=swap');
+      .title { font-family: 'Playfair Display', serif; font-weight: 700; }
+      .label { font-family: 'Montserrat', sans-serif; font-weight: 400; }
+      .label-bold { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Fondo -->
+  <rect x="0" y="0" width="680" height="480" fill="#0D0D0D" rx="12"/>
+
+  <!-- Borde exterior -->
+  <rect x="10" y="10" width="660" height="460" fill="none" stroke="#BFFF00" stroke-width="2" rx="8"/>
+
+  <!-- Borde interior -->
+  <rect x="18" y="18" width="644" height="444" fill="none" stroke="#BFFF0044" stroke-width="0.8" rx="6"/>
+
+  <!-- Ornamentos esquinas -->
+  <g stroke="#BFFF00" stroke-width="0.8" opacity="0.5">
+    <line x1="10" y1="60" x2="60" y2="10"/>
+    <line x1="670" y1="60" x2="620" y2="10"/>
+    <line x1="10" y1="420" x2="60" y2="470"/>
+    <line x1="670" y1="420" x2="620" y2="470"/>
+  </g>
+  <g stroke="#BFFF00" stroke-width="0.4" opacity="0.25">
+    <line x1="10" y1="80" x2="80" y2="10"/>
+    <line x1="670" y1="80" x2="600" y2="10"/>
+    <line x1="10" y1="400" x2="80" y2="470"/>
+    <line x1="670" y1="400" x2="600" y2="470"/>
+  </g>
+
+  <!-- Círculos concéntricos -->
+  <circle cx="340" cy="52" r="28" fill="none" stroke="#BFFF00" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="340" cy="52" r="20" fill="none" stroke="#BFFF00" stroke-width="0.8" opacity="0.4"/>
+  <circle cx="340" cy="52" r="10" fill="#BFFF00" opacity="0.15"/>
+  <circle cx="340" cy="52" r="4" fill="#BFFF00"/>
+
+  <!-- Líneas horizontales desde círculos al borde -->
+  <line x1="38" y1="52" x2="260" y2="52" stroke="#BFFF00" stroke-width="0.5" opacity="0.3"/>
+  <line x1="420" y1="52" x2="642" y2="52" stroke="#BFFF00" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- PLATAFORMA DE CURSOS -->
+  <text x="340" y="108" text-anchor="middle" class="label" font-size="11" fill="#BFFF00" letter-spacing="4">P L A T A F O R M A   D E   C U R S O S</text>
+
+  <!-- Línea separadora bajo título -->
+  <line x1="240" y1="120" x2="440" y2="120" stroke="#BFFF00" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- CERTIFICADO -->
+  <text x="340" y="162" text-anchor="middle" class="title" font-size="28" fill="#FFFFFF">CERTIFICADO</text>
+
+  <!-- DE FINALIZACIÓN -->
+  <text x="340" y="190" text-anchor="middle" class="label" font-size="14" fill="#BFFF00" letter-spacing="6">D E   F I N A L I Z A C I Ó N</text>
+
+  <!-- Separador con rombo -->
+  <line x1="240" y1="210" x2="333" y2="210" stroke="#BFFF00" stroke-width="0.5" opacity="0.5"/>
+  <polygon points="340,206 347,210 340,214 333,210" fill="#BFFF00"/>
+  <line x1="347" y1="210" x2="440" y2="210" stroke="#BFFF00" stroke-width="0.5" opacity="0.5"/>
+
+  <!-- Se certifica que -->
+  <text x="340" y="240" text-anchor="middle" class="label" font-size="12" fill="#AAAAAA" font-style="italic">Se certifica que</text>
+
+  <!-- Nombre -->
+  <text x="340" y="278" text-anchor="middle" class="title" font-size="26" fill="#BFFF00">María González</text>
+
+  <!-- Línea decorativa bajo nombre -->
+  <line x1="260" y1="287" x2="420" y2="287" stroke="#BFFF00" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- ha completado satisfactoriamente el curso -->
+  <text x="340" y="312" text-anchor="middle" class="label" font-size="12" fill="#AAAAAA" font-style="italic">ha completado satisfactoriamente el curso</text>
+
+  <!-- Nombre del curso -->
+  <text x="340" y="342" text-anchor="middle" class="label-bold" font-size="16" fill="#FFFFFF">Diseño UX/UI Avanzado</text>
+
+  <!-- Línea separadora full-width -->
+  <line x1="80" y1="368" x2="600" y2="368" stroke="#BFFF00" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Fila inferior -->
+  <text x="120" y="400" text-anchor="middle" class="label" font-size="10" fill="#777777">FECHA: 15 Jun 2026</text>
+
+  <circle cx="340" cy="400" r="18" fill="none" stroke="#BFFF00" stroke-width="1.5" opacity="0.6"/>
+  <text x="340" y="403" text-anchor="middle" class="label-bold" font-size="8" fill="#BFFF00">APROBADO</text>
+
+  <text x="560" y="400" text-anchor="middle" class="label" font-size="10" fill="#777777">ID: CERT-001</text>
+
+  <!-- Barras laterales verdes con puntos -->
+  <g fill="#BFFF00">
+    <rect x="30" y="190" width="3" height="100" rx="1" opacity="0.3"/>
+    <circle cx="31.5" cy="188" r="3" opacity="0.5"/>
+    <circle cx="31.5" cy="292" r="3" opacity="0.5"/>
+    <rect x="647" y="190" width="3" height="100" rx="1" opacity="0.3"/>
+    <circle cx="648.5" cy="188" r="3" opacity="0.5"/>
+    <circle cx="648.5" cy="292" r="3" opacity="0.5"/>
+  </g>
+
+  <!-- Línea de firma -->
+  <line x1="240" y1="430" x2="440" y2="430" stroke="#BFFF00" stroke-width="0.8" opacity="0.5"/>
+  <text x="340" y="442" text-anchor="middle" class="label" font-size="9" fill="#AAAAAA">Dr. Juan Pérez — Director Académico</text>
+
+  <!-- Footer -->
+  <text x="340" y="460" text-anchor="middle" class="label" font-size="7" fill="#777777" opacity="0.5">Emitido por Learn OS Platform</text>
+</svg>

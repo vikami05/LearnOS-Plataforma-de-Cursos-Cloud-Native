@@ -1,0 +1,38 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="115" y1="115" x2="1050" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6D5EF7"/>
+      <stop offset="0.45" stop-color="#5B8CFF"/>
+      <stop offset="1" stop-color="#4CC9F0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="120" y1="170" x2="780" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#EEF2FF" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="48" fill="url(#g1)"/>
+  <circle cx="998" cy="120" r="160" fill="#FFFFFF" fill-opacity="0.12"/>
+  <circle cx="170" cy="770" r="220" fill="#FFFFFF" fill-opacity="0.08"/>
+  <rect x="110" y="120" width="980" height="660" rx="36" fill="white" fill-opacity="0.14" stroke="white" stroke-opacity="0.18"/>
+  <rect x="160" y="170" width="420" height="520" rx="28" fill="url(#g2)"/>
+  <rect x="625" y="170" width="410" height="160" rx="26" fill="white" fill-opacity="0.18"/>
+  <rect x="625" y="360" width="410" height="150" rx="26" fill="white" fill-opacity="0.18"/>
+  <rect x="625" y="540" width="410" height="150" rx="26" fill="white" fill-opacity="0.18"/>
+  <rect x="205" y="215" width="150" height="18" rx="9" fill="#6D5EF7"/>
+  <rect x="205" y="255" width="250" height="18" rx="9" fill="#C7D2FE"/>
+  <rect x="205" y="295" width="190" height="18" rx="9" fill="#C7D2FE"/>
+  <rect x="205" y="360" width="330" height="130" rx="22" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="205" y="515" width="330" height="130" rx="22" fill="#FFFFFF" fill-opacity="0.72"/>
+  <circle cx="268" cy="425" r="28" fill="#6D5EF7"/>
+  <circle cx="268" cy="580" r="28" fill="#4CC9F0"/>
+  <rect x="317" y="403" width="150" height="16" rx="8" fill="#111827" fill-opacity="0.7"/>
+  <rect x="317" y="437" width="110" height="14" rx="7" fill="#6B7280" fill-opacity="0.6"/>
+  <rect x="317" y="558" width="150" height="16" rx="8" fill="#111827" fill-opacity="0.7"/>
+  <rect x="317" y="592" width="110" height="14" rx="7" fill="#6B7280" fill-opacity="0.6"/>
+  <text x="655" y="235" fill="white" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">Learn faster</text>
+  <text x="655" y="270" fill="white" opacity="0.85" font-family="Inter, Arial, sans-serif" font-size="18">Gateway-driven education platform</text>
+  <text x="655" y="417" fill="white" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">Track progress</text>
+  <text x="655" y="450" fill="white" opacity="0.85" font-family="Inter, Arial, sans-serif" font-size="18">Courses, modules and ownership rules</text>
+  <text x="655" y="598" fill="white" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">Modern UI</text>
+  <text x="655" y="631" fill="white" opacity="0.85" font-family="Inter, Arial, sans-serif" font-size="18">A clean experience for students and instructors</text>
+</svg>

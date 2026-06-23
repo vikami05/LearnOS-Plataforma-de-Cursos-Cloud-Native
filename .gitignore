@@ -1,0 +1,15 @@
+.env
+*.log
+bin/
+dist/
+tmp/
+.DS_Store
+node_modules/
+.next/
+*.tmp
+data/
+.vagrant/
+*.zip
+__pycache__/
+*.pyc
+.DS_Store

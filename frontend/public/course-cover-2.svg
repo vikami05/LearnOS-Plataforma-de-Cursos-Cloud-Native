@@ -1,0 +1,20 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c2" x1="56" y1="42" x2="740" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="36" fill="url(#c2)"/>
+  <rect x="60" y="62" width="160" height="36" rx="18" fill="white" fill-opacity="0.2"/>
+  <rect x="60" y="124" width="310" height="22" rx="11" fill="white" fill-opacity="0.88"/>
+  <rect x="60" y="166" width="220" height="14" rx="7" fill="white" fill-opacity="0.58"/>
+  <rect x="60" y="226" width="680" height="218" rx="30" fill="white" fill-opacity="0.12"/>
+  <rect x="88" y="260" width="190" height="22" rx="11" fill="white" fill-opacity="0.85"/>
+  <rect x="88" y="305" width="250" height="14" rx="7" fill="white" fill-opacity="0.5"/>
+  <rect x="88" y="340" width="340" height="14" rx="7" fill="white" fill-opacity="0.5"/>
+  <rect x="88" y="375" width="220" height="14" rx="7" fill="white" fill-opacity="0.5"/>
+  <circle cx="626" cy="332" r="82" fill="white" fill-opacity="0.16"/>
+  <path d="M590 332H662" stroke="white" stroke-width="10" stroke-linecap="round"/>
+  <path d="M626 296V368" stroke="white" stroke-width="10" stroke-linecap="round"/>
+</svg>
